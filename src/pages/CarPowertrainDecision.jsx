@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import ToolLayout from '../components/ToolLayout'
 import DisclaimerBlock from '../components/DisclaimerBlock'
 import { useTheme } from '../hooks/useTheme'
-import FreshnessBanner from '../components/decision/FreshnessBanner'
+import './CarPowertrainDecision.css'
 import {
   DecisionHero,
   SectionCard,
@@ -23,7 +23,6 @@ import {
 import {
   fmtCurrency,
   fmtNumber,
-  fmtPercent,
   annualToMonthly,
   costScoresFromTotals,
   weightedScore,
@@ -256,6 +255,8 @@ export default function CarPowertrainDecision() {
     'Rafiqy Petrol vs Hybrid vs EV Pakistan Summary',
     `Daily driving: ${dailyKm} km`,
     `City driving: ${cityDrivingRatio}%`,
+    `Petrol assumption: PKR ${petrolPricePerLitre}/L`,
+    `Electricity assumption: PKR ${electricityPricePerKwh}/kWh`,
     `Charging availability: ${chargingAvailability}`,
     `Load shedding: ${loadSheddingHours} hours/day`,
     `Recommendation: ${displayName}`,
@@ -298,20 +299,16 @@ export default function CarPowertrainDecision() {
         description="Compare total cost of ownership, convenience, charging reality, and risk over five years. This is designed for Pakistan conditions, not generic global assumptions."
         colors={colors}
       />
-      <FreshnessBanner
-        colors={colors}
-        accent={ACCENT}
-        lastUpdated="May 2026"
-        cadence="Monthly for fuel, electricity and maintenance assumptions"
-        refreshed="Fuel price baseline, electricity tariff baseline, efficiency and maintenance defaults"
-        estimated="Actual model-specific prices, resale, and charger installation costs may vary significantly"
-      />
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.05fr) minmax(320px, 0.95fr)', gap: '1rem' }}>
+      <p style={{ color: colors.textSecondary, lineHeight: 1.6 }}>
+        The starting prices are examples. As a dated reference, PSO listed Premier Euro 5 at PKR 310/L
+        effective 2 December 2026, excluding applicable freight. Check the price for your grade and
+        outlet before entering it. <a href="https://psopk.com/en/fuels/fuel-prices" style={{ color: colors.text }}>PSO fuel prices</a>
+      </p>
+      <div className="powertrain-layout">
         <SectionCard title="Ownership scenario" subtitle="Use your expected usage, local energy costs, and vehicle prices." accent={ACCENT} colors={colors}>
           <div style={{ marginBottom: '1rem' }}>
             <div style={{ color: colors.text, fontWeight: 700, marginBottom: '0.55rem', fontSize: '0.88rem' }}>Start from a real-life driving pattern</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.55rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.55rem' }}>
               {SCENARIO_PRESETS.map((preset) => (
                 <button
                   key={preset.id}
@@ -340,10 +337,10 @@ export default function CarPowertrainDecision() {
             <Field label="City driving ratio" hint="Higher city use usually strengthens hybrid and EV relative to petrol.">
               <SliderInput colors={colors} accent={ACCENT} value={cityDrivingRatio} onChange={(e) => { markCustom(); setCityDrivingRatio(Number(e.target.value)) }} min={10} max={95} suffix="%" />
             </Field>
-            <Field label="Petrol price per litre (PKR)" hint="Use current local pump pricing, then pressure-test with a higher fuel scenario.">
+            <Field label="Petrol price per litre (PKR)" hint="Replace the example with your local pump price for the grade you buy.">
               <NumberInput colors={colors} value={petrolPricePerLitre} onChange={(e) => { markCustom(); setPetrolPricePerLitre(Number(e.target.value) || 0) }} />
             </Field>
-            <Field label="Electricity price per kWh (PKR)" hint="Use your effective at-home charging rate, not a best-case off-peak fantasy unless you really have it.">
+            <Field label="Electricity price per kWh (PKR)" hint="Replace the example with your effective at-home charging rate.">
               <NumberInput colors={colors} value={electricityPricePerKwh} onChange={(e) => { markCustom(); setElectricityPricePerKwh(Number(e.target.value) || 0) }} />
             </Field>
             <Field label="Petrol car price (PKR)" hint="Use the actual model price you would pay, including normal delivery premium if relevant.">
@@ -485,7 +482,7 @@ export default function CarPowertrainDecision() {
       <div style={{ marginTop: '1rem' }}>
         <DisclaimerBlock
           type="financial"
-          overrideBodyEn="Fuel prices, electricity tariffs, maintenance costs, resale, and model prices move regularly. Treat this as a planning engine and refresh the base assumptions monthly for best results."
+          overrideBodyEn="Fuel prices, electricity tariffs, maintenance costs, resale, and model prices move regularly. Check pump prices, charging costs and vehicle quotes each time you make a comparison."
         />
       </div>
     </ToolLayout>

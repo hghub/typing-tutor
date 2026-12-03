@@ -1305,7 +1305,7 @@ const TOOL_SEO = {
       { q: 'Why does charging availability matter so much?', a: 'Because an EV can look cheap on paper but become operationally frustrating if home charging is weak or public charging is unreliable. The tool applies convenience and risk penalties for that reason.' },
       { q: 'Why can hybrid beat EV even when EV energy cost is lower?', a: 'Because upfront price, resale uncertainty, charging inconvenience, and outage reality can offset the cheaper running cost of EVs in some scenarios.' },
       { q: 'Does this use exact market prices for every car model?', a: 'No. It uses adjustable baseline assumptions. Change the purchase-price inputs to match the models you are actually considering.' },
-      { q: 'How often should the base data be updated?', a: 'Fuel price, electricity tariff, and broad operating assumptions should be refreshed monthly. Resale assumptions should be revisited at least quarterly.' },
+      { q: 'Are the starting fuel and electricity prices current?', a: 'The starting prices are editable examples. Enter your current local pump price and effective charging cost. The dated PSO reference excludes applicable freight, so check the price at your outlet before using it.' },
     ],
   },
   'solar-planner': {

@@ -47,6 +47,10 @@ A strong comparison should include:
 - maintenance assumptions
 - resale factor
 
+### Enter the price you actually pay
+
+Replace the calculator’s example energy prices with your local pump price and effective charging cost. As a dated reference, [Pakistan State Oil](https://psopk.com/en/fuels/fuel-prices) listed Premier Euro 5 at PKR 310 per litre effective 2 December 2026, before applicable freight. Check the latest listing and your outlet for the grade you buy.
+
 The [Rafiqy Petrol vs Hybrid vs EV tool](/tools/petrol-vs-hybrid-vs-ev) handles that comparison over five years so hybrid is judged on ownership reality, not sticker shock alone.
 
 See whether hybrid really beats petrol for your usage pattern.
